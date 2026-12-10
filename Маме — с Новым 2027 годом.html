@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Маме — с Новым 2027 годом</title>
+<meta name="claude:search" content="Новогодняя открытка-сайт для мамы: тёплое поздравление, генератор пожеланий, вращающееся объёмное сердце из искорок и падающий снег. Тёмно-синее зимнее небо, золотые огоньки гирлянды, рукописные заголовки. Похоже на электронную открытку или подарочный лендинг.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: one narrow column like a letter under a night sky — garland, greeting, wish "ornament", spinning heart, footer countdown */
+:root{
+  --sky-top:#0b1530; --sky-bottom:#1d2a55; --ink:#eef1fb; --muted:#aab4d6;
+  --gold:#f3c96b; --gold-soft:#f3c96b33; --berry:#ff4d6d; --card:#ffffff0f; --line:#ffffff22;
+  --f-script:"Marck Script","Segoe Script",cursive;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--sky-top)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  background:radial-gradient(120% 70% at 50% 0%,#2a3c78 0%,transparent 60%),linear-gradient(var(--sky-top),var(--sky-bottom));
+  background-attachment:fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 48px;display:flex;flex-direction:column;gap:56px}
+
+/* garland */
+.garland{display:flex;justify-content:space-between;padding:0 4px;height:56px;position:relative}
+.garland::before{content:"";position:absolute;left:-10%;right:-10%;top:-30px;height:60px;border-bottom:2px solid #ffffff30;border-radius:0 0 50% 50%}
+.bulb{width:12px;height:18px;border-radius:50% 50% 45% 45%;margin-top:var(--y,22px);background:var(--c);
+  box-shadow:0 0 14px 3px var(--c);animation:blink 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes blink{50%{opacity:.35;box-shadow:0 0 4px 0 var(--c)}}
+
+header{text-align:center;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-family:var(--f-script);font-weight:400;font-size:clamp(52px,13vw,92px);line-height:1;margin:0;
+  text-wrap:balance;background:linear-gradient(180deg,#fff 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.year{font-weight:800;font-size:clamp(40px,10vw,64px);letter-spacing:.08em;color:var(--gold);line-height:1;
+  text-shadow:0 0 24px var(--gold-soft)}
+
+h2{font-family:var(--f-script);font-weight:400;font-size:clamp(34px,8vw,46px);margin:0;line-height:1.1;color:#fff;text-wrap:balance}
+
+.letter{display:flex;flex-direction:column;gap:14px;font-size:18px}
+.letter p{margin:0}
+.sign{font-family:var(--f-script);font-size:30px;color:var(--gold);text-align:right;line-height:1.2}
+
+/* wishes */
+.wishes{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.ornament{width:min(100%,520px);min-height:210px;border-radius:28px;padding:32px 26px;position:relative;
+  background:radial-gradient(130% 90% at 30% 10%,#ffffff1c,#ffffff06);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;gap:12px;backdrop-filter:blur(3px)}
+.ornament::before{content:"";position:absolute;top:-11px;left:50%;translate:-50% 0;width:34px;height:14px;border-radius:4px;
+  background:linear-gradient(90deg,#b8913f,var(--gold),#b8913f)}
+.wish{font-size:clamp(19px,4.6vw,23px);font-weight:600;line-height:1.45;margin:0;transition:opacity .35s,transform .35s}
+.wish.out{opacity:0;transform:translateY(8px) scale(.98)}
+.counter{font-size:13px;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:800;border:1px solid transparent;transition:transform .15s,background .2s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--gold);color:#1a1530;box-shadow:0 6px 24px var(--gold-soft)}
+.primary:hover{background:#ffd98a}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ghost:hover{background:var(--card)}
+
+/* heart */
+.heart-sec{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#heart{width:min(100%,380px);aspect-ratio:1;max-width:100%;cursor:pointer;display:block}
+.hint{color:var(--muted);font-size:14px;margin:0}
+
+footer{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cell{min-width:70px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.cell b{display:block;font-size:28px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.cell span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.small{color:var(--muted);font-size:14px;margin:0}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;background:#fff;color:#1a1530;
+  padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;transition:opacity .3s;z-index:5;pointer-events:none}
+.toast.show{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.bulb{animation:none}.wish{transition:none}}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="garland" aria-hidden="true" id="garland"></div>
+
+  <header>
+    <div class="eyebrow">Самой любимой маме</div>
+    <h1>С Новым годом!</h1>
+    <div class="year">2027</div>
+  </header>
+
+  <section class="letter" aria-label="Поздравление">
+    <h2>Мамочка, родная!</h2>
+    <p>Вот и подходит к концу ещё один год, и мне очень хочется сказать тебе главное: спасибо, что ты у меня есть. За твою заботу, за тёплые слова в нужный момент, за то, что дома всегда пахнет уютом, а рядом с тобой любые трудности кажутся меньше.</p>
+    <p>Пусть новый год принесёт тебе крепкое здоровье, спокойствие на душе и много поводов улыбаться. Пусть мечты сбываются легко, а каждый день будет чуть теплее предыдущего.</p>
+    <p>Этот маленький сайт создан специально для тебя. Ниже есть волшебный шарик с пожеланиями: нажимай сколько хочешь, там их много. А сердечко крутится просто потому, что оно твоё.</p>
+    <div class="sign">Люблю тебя ♥  (Твой сын Ярослав)</div>
+  </section>
+
+  <section class="wishes" aria-label="Генератор пожеланий">
+    <h2>Новогодний шарик пожеланий</h2>
+    <div class="ornament">
+      <p class="wish" id="wish" aria-live="polite">Пусть каждое утро нового года начинается с хорошего настроения и чашки любимого чая.</p>
+      <div class="counter" id="counter">пожелание 1 из 36</div>
+    </div>
+    <div class="btns">
+      <button class="primary" id="next" type="button">Вытянуть пожелание</button>
+      <button class="ghost" id="copy" type="button">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="heart-sec" aria-label="Крутящееся сердце">
+    <h2>Моё сердце для тебя</h2>
+    <canvas id="heart" role="img" aria-label="Вращающееся сердце из золотых и красных искорок"></canvas>
+    <p class="hint">Нажми на сердечко, и оно забьётся быстрее</p>
+  </section>
+
+  <footer>
+    <h2>До Нового года осталось</h2>
+    <div class="count" id="count">
+      <div class="cell"><b id="cd-d">0</b><span>дней</span></div>
+      <div class="cell"><b id="cd-h">00</b><span>часов</span></div>
+      <div class="cell"><b id="cd-m">00</b><span>минут</span></div>
+      <div class="cell"><b id="cd-s">00</b><span>секунд</span></div>
+    </div>
+    <p class="small">С любовью, специально для тебя</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* garland */
+const g = document.getElementById('garland');
+const cols = ['#ff4d6d','#f3c96b','#5ee0a0','#6fb7ff','#ff9de2'];
+const n = window.innerWidth < 500 ? 11 : 16;
+for (let i = 0; i < n; i++) {
+  const b = document.createElement('span'); b.className = 'bulb';
+  const x = i / (n - 1) - .5;
+  b.style.cssText = `--c:${cols[i % cols.length]};--d:${(i * .37) % 2.4}s;--y:${Math.round(4 + 26 * (1 - 4 * x * x))}px`;
+  g.appendChild(b);
+}
+
+/* snow */
+const sc = document.getElementById('snow'), sx = sc.getContext('2d');
+let W, H, flakes = [];
+function sizeSnow(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; sc.width = W * dpr; sc.height = H * dpr; sx.setTransform(dpr,0,0,dpr,0,0);
+  const count = Math.round(Math.min(160, W * H / 9000));
+  flakes = Array.from({length: count}, () => ({x: Math.random()*W, y: Math.random()*H, r: .8 + Math.random()*2.6, s: .3 + Math.random()*1.1, w: Math.random()*6.28}));
+}
+function drawSnow(){
+  sx.clearRect(0,0,W,H); sx.fillStyle = '#ffffff';
+  for (const f of flakes){
+    if (!reduce){ f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .4; if (f.y > H + 5){ f.y = -5; f.x = Math.random()*W; } }
+    sx.globalAlpha = .35 + f.r / 5; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
+  }
+  sx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(drawSnow);
+}
+sizeSnow(); drawSnow(); addEventListener('resize', () => { sizeSnow(); if (reduce) drawSnow(); });
+
+/* wishes */
+const wishes = [
+ 'Пусть каждое утро нового года начинается с хорошего настроения и чашки любимого чая.',
+ 'Желаю тебе крепкого здоровья, чтобы сил хватало на всё задуманное и ещё немножко на приятные пустяки.',
+ 'Пусть в доме всегда будет тепло, светло и пахнет пирогами.',
+ 'Желаю, чтобы самые смелые мечты сбывались легко и как будто сами собой.',
+ 'Пусть рядом будут только добрые люди, а тревоги обходят тебя стороной.',
+ 'Желаю тебе больше поводов для смеха, чем для забот. Раз в десять больше.',
+ 'Пусть 2027 год подарит тебе путешествие, о котором ты давно мечтаешь.',
+ 'Желаю спокойного сна, лёгких пробуждений и солнечных выходных.',
+ 'Пусть твоя улыбка будет такой же частой, как снежинки в новогоднюю ночь.',
+ 'Желаю тебе времени для себя: для любимых книг, фильмов и прогулок.',
+ 'Пусть каждая неделя приносит маленькую радость, а каждый месяц что-то хорошее побольше.',
+ 'Желаю, чтобы дети чаще звонили и приезжали. Начну с себя!',
+ 'Пусть удача ходит за тобой по пятам и не теряется даже в гололёд.',
+ 'Желаю душевного покоя и уверенности, что всё будет хорошо. Потому что так и будет.',
+ 'Пусть в новом году будет много вкусной еды, которую готовишь не ты.',
+ 'Желаю тебе цветов просто так, без всякого повода.',
+ 'Пусть здоровье будет крепким, как новогодний мороз, а настроение тёплым, как плед.',
+ 'Желаю, чтобы любое дело спорилось, а любая задумка получалась с первого раза.',
+ 'Пусть рядом всегда будет плечо, на которое можно опереться.',
+ 'Желаю тебе встреч с теми, по кому ты скучаешь.',
+ 'Пусть год будет щедрым на приятные сюрпризы и тёплые слова.',
+ 'Желаю, чтобы в кошельке не переводились деньги, а в сердце любовь.',
+ 'Пусть каждое утро зеркало говорит тебе: «Ты прекрасна!» И пусть оно не врёт.',
+ 'Желаю лёгкости во всём: в делах, в мыслях и в походке.',
+ 'Пусть в новом году у тебя появится новое хобби, которое будет радовать каждый день.',
+ 'Желаю, чтобы твоя доброта возвращалась к тебе в двойном размере.',
+ 'Пусть погода будет хорошей каждый раз, когда ты выходишь из дома.',
+ 'Желаю тебе тишины, когда хочется отдохнуть, и праздника, когда хочется веселья.',
+ 'Пусть всё плохое останется в старом году, а в новый войдут только радость и любовь.',
+ 'Желаю, чтобы ты чаще баловала себя и не чувствовала за это вины.',
+ 'Пусть каждый твой день будет немного похож на новогоднее утро: со сказкой и подарками.',
+ 'Желаю тебе сил, бодрости и того самого блеска в глазах.',
+ 'Пусть все твои близкие будут здоровы и счастливы, ведь для тебя это самое важное.',
+ 'Желаю, чтобы в новом году было как можно больше семейных вечеров за одним столом.',
+ 'Пусть мечта, которую ты загадаешь под бой курантов, обязательно исполнится.',
+ 'Желаю тебе знать каждый день, как сильно тебя любят. Очень-очень сильно.'
+];
+const wishEl = document.getElementById('wish'), counter = document.getElementById('counter');
+let order = [], pos = 0, shown = 1;
+function shuffle(){ order = wishes.map((_, i) => i).slice(1).sort(() => Math.random() - .5); pos = 0; }
+shuffle();
+document.getElementById('next').addEventListener('click', () => {
+  if (pos >= order.length) { order = wishes.map((_, i) => i).sort(() => Math.random() - .5); pos = 0; }
+  const idx = order[pos++]; shown = Math.min(shown + 1, wishes.length);
+  wishEl.classList.add('out');
+  setTimeout(() => { wishEl.textContent = wishes[idx]; wishEl.classList.remove('out'); counter.textContent = `пожелание ${shown} из ${wishes.length}`; }, reduce ? 0 : 300);
+  burst(12);
+});
+const toast = document.getElementById('toast');
+function showToast(t){ toast.textContent = t; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600); }
+document.getElementById('copy').addEventListener('click', () => {
+  const text = wishEl.textContent;
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(wishEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); showToast('Текст выделен, скопируй его'); };
+  try { navigator.clipboard.writeText(text).then(() => showToast('Пожелание скопировано'), fallback); } catch(e){ fallback(); }
+});
+
+/* 3D heart of sparks */
+const hc = document.getElementById('heart'), hx = hc.getContext('2d');
+let HS = 380;
+function sizeHeart(){ const dpr = Math.min(devicePixelRatio || 1, 2); HS = hc.clientWidth || 380; hc.width = HS * dpr; hc.height = HS * dpr; hx.setTransform(dpr,0,0,dpr,0,0); }
+sizeHeart(); addEventListener('resize', sizeHeart);
+const pts = [];
+for (let i = 0; i < 1400; i++){
+  const t = Math.random() * Math.PI * 2;
+  const shell = i < 700;
+  const r = shell ? 1 : Math.sqrt(Math.random());
+  const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+  const depth = 6 * Math.sqrt(Math.max(0, 1 - r * r * .85)) ;
+  const z = (Math.random() * 2 - 1) * (shell ? 2.2 : depth + 1);
+  pts.push({x: x * r, y: -y * r, z, gold: Math.random() < .28, s: .6 + Math.random() * 1.4});
+}
+let angle = 0, beatSpeed = 1, beatBoost = 0, t0 = performance.now();
+const mini = [];
+hc.addEventListener('click', () => { beatBoost = 1; burst(18); for (let i = 0; i < 10; i++) mini.push({x: HS/2 + (Math.random()-.5)*80, y: HS/2, vy: -1 - Math.random()*2, vx: (Math.random()-.5)*2, life: 1}); });
+function drawHeart(now){
+  const tt = (now - t0) / 1000;
+  hx.clearRect(0, 0, HS, HS);
+  beatBoost = Math.max(0, beatBoost - .004);
+  const rate = 1.2 + beatBoost * 2.2;
+  const beat = 1 + .06 * Math.pow(Math.sin(tt * Math.PI * rate), 12) + .03 * Math.pow(Math.sin(tt * Math.PI * rate + .5), 12);
+  if (!reduce) angle += .012 + beatBoost * .02;
+  const ca = Math.cos(angle), sa = Math.sin(angle), scale = HS / 42 * beat;
+  const proj = pts.map(p => { const x = p.x * ca + p.z * sa, z = -p.x * sa + p.z * ca; const f = 60 / (60 + z); return {X: HS/2 + x * scale * f, Y: HS/2 + (p.y + 2) * scale * f, z, p, f}; }).sort((a, b) => b.z - a.z);
+  // glow
+  const grd = hx.createRadialGradient(HS/2, HS/2, 0, HS/2, HS/2, HS/2);
+  grd.addColorStop(0, 'rgba(255,77,109,.28)'); grd.addColorStop(1, 'rgba(255,77,109,0)');
+  hx.fillStyle = grd; hx.fillRect(0, 0, HS, HS);
+  for (const q of proj){
+    const light = .45 + .55 * (1 - (q.z + 8) / 16);
+    hx.globalAlpha = Math.max(.15, Math.min(1, light));
+    hx.fillStyle = q.p.gold ? '#f3c96b' : (light > .7 ? '#ff6b86' : '#e0284f');
+    const r = q.p.s * q.f * (HS / 380) * 1.3;
+    hx.beginPath(); hx.arc(q.X, q.Y, r, 0, 6.283); hx.fill();
+  }
+  hx.globalAlpha = 1;
+  for (let i = mini.length - 1; i >= 0; i--){
+    const m = mini[i]; m.x += m.vx; m.y += m.vy; m.life -= .012;
+    if (m.life <= 0){ mini.splice(i, 1); continue; }
+    hx.globalAlpha = m.life; hx.fillStyle = '#ff9db0'; hx.font = `${14 + 10 * (1 - m.life)}px sans-serif`; hx.fillText('♥', m.x, m.y);
+  }
+  hx.globalAlpha = 1;
+  requestAnimationFrame(drawHeart);
+}
+requestAnimationFrame(drawHeart);
+
+/* gold confetti burst on snow canvas */
+function burst(k){
+  if (reduce) return;
+  for (let i = 0; i < k; i++) flakes.push({x: W/2 + (Math.random()-.5)*W*.6, y: -10 - Math.random()*60, r: 1.5 + Math.random()*2, s: 1 + Math.random()*1.5, w: Math.random()*6.28});
+  if (flakes.length > 260) flakes.splice(0, flakes.length - 260);
+}
+
+/* countdown to 1 Jan 2027, viewer's local time */
+const target = new Date(2027, 0, 1, 0, 0, 0);
+const pad = v => String(v).padStart(2, '0');
+function tick(){
+  let d = Math.max(0, target - new Date());
+  if (d === 0){ document.querySelector('footer h2').textContent = 'С Новым годом, мама!'; document.getElementById('count').hidden = true; return; }
+  const s = Math.floor(d / 1000);
+  document.getElementById('cd-d').textContent = Math.floor(s / 86400);
+  document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById('cd-s').textContent = pad(s % 60);
+}
+tick(); setInterval(tick, 1000);
+})();
+</script>
+
+</body></html>
